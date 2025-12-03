@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM ACCESS REQUIRED</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background: #0a0e27;
+            color: #00ff41;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(0, 255, 65, 0.02) 1px, transparent 1px),
+                linear-gradient(rgba(0, 255, 65, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(transparent, #00ff41);
+            opacity: 0.08;
+            animation: scan 4s linear infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); }
+        }
+
+        .container {
+            background: rgba(10, 14, 39, 0.98);
+            border: 1px solid #00ff41;
+            border-radius: 0;
+            padding: 0;
+            max-width: 750px;
+            width: 100%;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.15);
+            position: relative;
+            z-index: 3;
+        }
+
+        .terminal-header {
+            background: rgba(0, 255, 65, 0.1);
+            color: #00ff41;
+            padding: 12px 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #00ff41;
+            font-size: 0.9em;
+        }
+
+        .terminal-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .terminal-btn {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 1px solid #00ff41;
+            background: transparent;
+        }
+
+        .terminal-body {
+            padding: 35px 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            color: #00ff41;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+            letter-spacing: 3px;
+        }
+
+        .stage-indicator {
+            background: transparent;
+            color: #00ff41;
+            padding: 6px 18px;
+            border: 1px solid #00ff41;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85em;
+        }
+
+        .puzzle-area {
+            background: rgba(0, 255, 65, 0.02);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .puzzle-area h2 {
+            color: #00ff41;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .puzzle-area h2::before {
+            content: '> ';
+            color: #00ff41;
+            margin-right: 5px;
+        }
+
+        .puzzle-content {
+            color: rgba(0, 255, 65, 0.9);
+            line-height: 1.9;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+
+        .puzzle-content p {
+            margin-bottom: 12px;
+        }
+
+        .system-message {
+            color: rgba(0, 255, 65, 0.7);
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .warning {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 65, 0.5);
+            color: #00ff41;
+            font-size: 0.95em;
+            font-family: 'Share Tech Mono', monospace;
+            margin-bottom: 12px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input::placeholder {
+            color: rgba(0, 255, 65, 0.3);
+        }
+
+        input:focus {
+            border-color: #00ff41;
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: #00ff41;
+            border: 1px solid #00ff41;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        button:hover {
+            background: rgba(0, 255, 65, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+        }
+
+        .hint-btn {
+            border-color: rgba(255, 215, 0, 0.6);
+            color: #ffd700;
+            margin-top: 10px;
+        }
+
+        .hint-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .message {
+            padding: 14px;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9em;
+        }
+
+        .success {
+            background: rgba(0, 255, 65, 0.1);
+            color: #00ff41;
+            border-color: #00ff41;
+        }
+
+        .error {
+            background: rgba(255, 0, 85, 0.1);
+            color: #ff0055;
+            border-color: #ff0055;
+        }
+
+        .hint {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+
+        .final-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .final-message h1 {
+            color: #00ff41;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+            letter-spacing: 3px;
+        }
+
+        .final-message p {
+            color: rgba(0, 255, 65, 0.95);
+            font-size: 1em;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.5);
+            color: #00ff41;
+            padding: 15px;
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .code-block::before {
+            content: '>> ';
+            color: #00ff41;
+            margin-right: 5px;
+        }
+
+        ol {
+            margin-left: 25px;
+            color: rgba(0, 255, 65, 0.9);
+            font-size: 0.95em;
+        }
+
+        ol li {
+            margin-bottom: 8px;
+        }
+
+        .skull {
+            font-size: 3em;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 65, 0.5));
+        }
+
+        a {
+            color: #00ff41;
+            text-decoration: none;
+            border-bottom: 1px solid #00ff41;
+            transition: all 0.3s;
+        }
+
+        a:hover {
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+        }
+    </style>
+    <!-- 
+    HIDDEN_TRANSMISSION_DETECTED:
+    -.-- --- ..- .----. .-. .   -- .. -. .
+    CIPHER: MORSE_CODE
+    DECRYPTION_KEY: INTERNATIONAL_STANDARD
+    -->
+</head>
+<body>
+    <div class="scanline"></div>
+    
+    <div class="container">
+        <div class="terminal-header">
+            <div class="terminal-buttons">
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+            </div>
+            <span>SECURE_TERMINAL_v2.3</span>
+            <span id="systemTime"></span>
+        </div>
+
+        <div class="terminal-body">
+            <div class="header">
+                <h1>⚠ UNAUTHORIZED ACCESS ⚠</h1>
+                <div class="stage-indicator" id="stageIndicator">LEVEL 1/5</div>
+            </div>
+
+            <div id="puzzleContainer"></div>
+            <div id="messageBox"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentStage = 1;
+        
+        // Update system time
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('systemTime').textContent = 
+                now.toLocaleTimeString('en-US', { hour12: false });
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+        
+        // Hidden method for Stage 3
+        window.secretBirthdayMethod = function() {
+            return "happy birthday my lovie";
+        };
+
+        function renderStage() {
+            const container = document.getElementById('puzzleContainer');
+            const stageIndicator = document.getElementById('stageIndicator');
+            stageIndicator.textContent = `LEVEL ${currentStage}/5`;
+
+            switch(currentStage) {
+                case 1:
+                    container.innerHTML = `
+                        <div class="puzzle-area">
+                            <h2>TRANSMISSION INTERCEPTED</h2>
+                            <div class="puzzle-content">
+                                <p class="system-message">[SYSTEM]: Encrypted data stream detected in HTML source...</p>
+                                <p>A hidden message has been embedded in this page's infrastructure. Intelligence suggests the cipher is classic but effective.</p>
+                                <p class="warning">⚡ PROTOCOL: View source code required. Look for morse signatures.</p>
+                            </div>
+                            <input type="text" id="answerInput" placeholder="[ENTER DECODED TRANSMISSION]" autocomplete="off">
+                            <button onclick="checkAnswer()">DECRYPT & VERIFY</button>
+                            <button class="hint-btn" onclick="showHint()">REQUEST HINT</button>
+                        </div>
+                    `;
+                    break;
+
+                case 2:
+                    container.innerHTML = `
+                        <div class="puzzle-area">
+                            <h2>ALGORITHMIC ANALYSIS</h2>
+                            <div class="puzzle-content">
+                                <p class="system-message">[SYSTEM]: Pattern recognition module activated...</p>
+                                <p>Analyze this mathematical sequence:</p>
+                                <div class="code-block">1, 2, 4, 7, 12, 19, 30, 49, ?</div>
+                                <p class="warning">⚡ CRITICAL: Store this value. You'll need it later.</p>
+                            </div>
+                            <input type="number" id="answerInput" placeholder="[ENTER NEXT SEQUENCE VALUE]" autocomplete="off">
+                            <button onclick="checkAnswer()">SUBMIT ANALYSIS</button>
+                            <button class="hint-btn" onclick="showHint()">REQUEST HINT</button>
+                        </div>
+                    `;
+                    break;
+
+                case 3:
+                    container.innerHTML = `
+                        <div class="puzzle-area">
+                            <h2>JAVASCRIPT EXPLOITATION</h2>
+                            <div class="puzzle-content">
+                                <p class="system-message">[SYSTEM]: Hidden method detected in window object...</p>
+                                <p>A secret function exists within the global scope. Locate and execute it.</p>
+                                <p class="warning">⚡ TOOLS: Browser Console (F12) | Enumerate window properties</p>
+                            </div>
+                            <input type="text" id="answerInput" placeholder="[ENTER METHOD OUTPUT]" autocomplete="off">
+                            <button onclick="checkAnswer()">VERIFY EXECUTION</button>
+                            <button class="hint-btn" onclick="showHint()">REQUEST HINT</button>
+                        </div>
+                    `;
+                    break;
+
+                case 4:
+                    container.innerHTML = `
+                        <div class="puzzle-area">
+                            <h2>CAESAR CIPHER DECRYPTION</h2>
+                            <div class="puzzle-content">
+                                <p class="system-message">[SYSTEM]: Encrypted URL detected...</p>
+                                <p>The following string has been shifted using a Caesar cipher. The shift key is the number you stored earlier.</p>
+                                <p class="warning">⚡ DECRYPTION: Apply reverse Caesar shift using stored value</p>
+                                <div class="code-block" style="word-break: break-all;">kwwsv://vkhuubxvhu.jlwkxe.lr/fdnh-eorz/</div>
+                            </div>
+                            <input type="text" id="answerInput" placeholder="[ENTER DECRYPTED URL]" autocomplete="off">
+                            <button onclick="checkAnswer()">DECRYPT MESSAGE</button>
+                            <button class="hint-btn" onclick="showHint()">REQUEST HINT</button>
+                        </div>
+                    `;
+                    break;
+
+                case 5:
+                    container.innerHTML = `
+                        <div class="final-message">
+                            <div class="skull">💀🎂💀</div>
+                            <h1>ACCESS GRANTED</h1>
+                            <p class="system-message">[SYSTEM]: All security layers bypassed successfully</p>
+                            <p style="font-size: 1.3em; margin: 30px 0;">HAPPY 23RD BIRTHDAY, MY LOVE</p>
+                            <p>You did it. I knew you would.</p>
+                            <p>Happy birthday to the person who makes every day feel like I've found an exploit in the universe, the one that lets me experience something I never thought I'd have access to.</p>
+                            <p>Distance is just latency. And yeah, the ping sucks sometimes. But every message, every call, every moment we sync up makes it worth the wait.</p>
+                            <p>Thank you for being patient with me, for making me laugh even through screens, and for being the amazing person you are.</p>
+                            <p style="margin-top: 30px; font-size: 1.2em;">So here's to another year of you being brilliant, curious, and exactly the kind of boredom I want in my life.</p>
+                            <p style="margin-top: 30px; font-size: 1.3em; color: #ff0055;">I LOVE YOU MORE THAN ALL THE BYTES IN THE CLOUD 💚</p>
+                            <p style="margin-top: 40px; font-size: 0.9em; opacity: 0.7;">-- Your favorite cyber puzzle architect 😈</p>
+                            <div style="margin-top: 40px; opacity: 0.5;">
+                                <p>[END OF TRANSMISSION]</p>
+                                <p>CONNECTION CLOSED</p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+        }
+
+        function checkAnswer() {
+            const input = document.getElementById('answerInput').value.trim();
+
+            switch(currentStage) {
+                case 1:
+                    if (input.toLowerCase().replace(/['\s]/g, '') === 'youremine') {
+                        showMessage('[ACCESS_GRANTED] Decryption successful', 'success');
+                        setTimeout(() => {
+                            currentStage = 2;
+                            renderStage();
+                            clearMessage();
+                        }, 1800);
+                    } else {
+                        showMessage('[ACCESS_DENIED] Invalid decryption', 'error');
+                    }
+                    break;
+
+                case 2:
+                    if (input === '78') {
+                        showMessage('[ANALYZING] Close, but check the pattern again...', 'error');
+                    } else if (input === '23') {
+                        showMessage('[VERIFIED] Correct: 23 | Value stored in memory', 'success');
+                        setTimeout(() => {
+                            currentStage = 3;
+                            renderStage();
+                            clearMessage();
+                        }, 1800);
+                    } else {
+                        showMessage('[ERROR] Incorrect sequence value', 'error');
+                    }
+                    break;
+
+                case 3:
+                    if (input.toLowerCase() === 'happy birthday my lovie') {
+                        showMessage('[EXECUTION_SUCCESS] Method verified', 'success');
+                        setTimeout(() => {
+                            currentStage = 4;
+                            renderStage();
+                            clearMessage();
+                        }, 1800);
+                    } else {
+                        showMessage('[FAILED] Incorrect output', 'error');
+                    }
+                    break;
+
+                case 4:
+                    const normalizedInput = input.toLowerCase().replace(/\s+/g, '');
+                    const correctUrl = 'https://sherryuser.github.io/cake-blow/';
+                    const normalizedCorrect = correctUrl.toLowerCase().replace(/\s+/g, '');
+                    
+                    if (normalizedInput === normalizedCorrect || normalizedInput === normalizedCorrect.replace(/\/$/, '')) {
+                        showMessage('[DECRYPTION_COMPLETE] Access granted', 'success');
+                        setTimeout(() => {
+                            currentStage = 5;
+                            renderStage();
+                            clearMessage();
+                        }, 1800);
+                    } else {
+                        showMessage('[DECRYPT_FAILED] Check your Caesar shift', 'error');
+                    }
+                    break;
+            }
+        }
+
+        function showHint() {
+            const hints = {
+                1: '[HINT_001] View Page Source. Search for HTML comments. Pattern uses dots (.) and dashes (-). Decode using morse table.',
+                2: '[HINT_002] Calculate differences between terms. Pattern relates to Fibonacci. The answer might be his birthday age...',
+                3: '[HINT_003] Console (F12) → Type "window." to list methods. Look for "secret" or "birthday" keywords.',
+                4: '[HINT_004] Caesar cipher: shift each letter backward by the stored number. For example, if shift is 3, "d" becomes "a".'
+            };
+
+            showMessage(hints[currentStage], 'hint');
+        }
+
+        function showMessage(text, type) {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.innerHTML = `<div class="message ${type}">${text}</div>`;
+        }
+
+        function clearMessage() {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.innerHTML = '';
+        }
+
+        // Initialize
+        renderStage();
+    </script>
+</body>
+</html>
